@@ -47,7 +47,7 @@ export default function Founder() {
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/60 to-transparent pointer-events-none z-10" />
 
               <img
-                src="/founder.png"
+                src={`${import.meta.env.BASE_URL}founder.png`}
                 alt="Uthay Kumar, Founder of Step1 Solutions"
                 className="relative z-[5] w-full aspect-[4/4.2] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.45)]"
               />

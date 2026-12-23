@@ -14,7 +14,7 @@ export default function Hero() {
       {/* Full-bleed background video blended seamlessly into white */}
       <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
         <video
-          src="/hero-video.mp4"
+          src={`${import.meta.env.BASE_URL}hero-video.mp4`}
           autoPlay
           loop
           muted
