@@ -5,108 +5,152 @@ const reasons = [
   {
     icon: Wrench,
     title: 'Practical Learning',
-    description: 'No passive watching. Every session ends with something you built, fixed or shipped. Learning by doing is the only method we know.',
-    dark: true,
+    description:
+      'No passive watching. Every session ends with something you built, fixed, or shipped. Learning by doing is the only method we know.',
+    span: 'lg:col-span-7',
+    tone: 'dark' as const,
   },
   {
     icon: Rocket,
     title: 'Real-World Projects',
-    description: 'Build products that solve actual problems. Walk away with a portfolio that proves your skills to any employer.',
-    dark: false,
+    description:
+      'Build products that solve actual problems and walk away with a portfolio that proves your skills.',
+    span: 'lg:col-span-5',
+    tone: 'light' as const,
   },
   {
     icon: Cpu,
     title: 'Modern Technologies',
-    description: 'Java, Spring Boot, React, TypeScript, AI APIs — the tools companies actually use in production today.',
-    dark: true,
+    description:
+      'Java, Spring Boot, React, TypeScript, and AI APIs — the tools teams ship with today.',
+    span: 'lg:col-span-4',
+    tone: 'blue' as const,
   },
   {
     icon: Users,
     title: 'Mentorship-Driven',
-    description: 'Get guidance from practitioners who actively work in the industry. Feedback on your code, your decisions and your direction.',
-    dark: false,
+    description:
+      'Direct guidance from active practitioners on your code, decisions, and career direction.',
+    span: 'lg:col-span-4',
+    tone: 'light' as const,
   },
   {
     icon: Lightbulb,
     title: 'Innovation Culture',
-    description: 'We encourage experimentation, smart failure and creative thinking. The best developers are the curious ones.',
-    dark: false,
+    description:
+      'We encourage smart experimentation and creative problem-solving — the best developers stay curious.',
+    span: 'lg:col-span-4',
+    tone: 'light' as const,
   },
   {
     icon: TrendingUp,
     title: 'Career-Focused Growth',
-    description: 'Everything we teach is mapped to skills employers want. Code quality, communication, collaboration and delivery.',
-    dark: true,
+    description:
+      'Every sprint maps directly to real engineering habits: clean code quality, communication, collaboration, and reliable delivery.',
+    span: 'lg:col-span-12',
+    tone: 'dark-wide' as const,
   },
 ]
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-}
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
-}
-
 export default function WhyChooseUs() {
   return (
-    <section id="why" className="py-28 bg-[#F5F7FA] overflow-hidden">
+    <section id="why" className="py-24 bg-[#F5F7FA] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Header */}
+        {/* Left-aligned tight header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.65 }}
+          className="text-center max-w-2xl mx-auto mb-14"
         >
-          <span className="inline-block text-[#356DFF] font-semibold text-sm uppercase tracking-widest mb-4">Why Us</span>
-          <h2 className="text-5xl sm:text-6xl font-black text-[#151515] leading-tight">
-            Six Reasons to Choose
-            <br />
-            <span className="text-[#356DFF]">Step1 Solutions.</span>
+          <span className="inline-block text-[#356DFF] font-bold text-xs uppercase tracking-[0.2em] mb-3">
+            Why Us
+          </span>
+          <h2 className="text-4xl sm:text-5xl font-black text-[#151515] leading-[1.08] tracking-tight">
+            Six Reasons to Choose <span className="text-[#356DFF]">Step1 Solutions.</span>
           </h2>
         </motion.div>
 
-        {/* Cards */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          {reasons.map((reason) => {
+        {/* Varied Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+          {reasons.map((reason, i) => {
             const Icon = reason.icon
+            const isDark = reason.tone === 'dark' || reason.tone === 'dark-wide'
+            const isBlue = reason.tone === 'blue'
+
             return (
               <motion.div
                 key={reason.title}
-                variants={item}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className={`rounded-3xl p-8 relative overflow-hidden ${
-                  reason.dark ? 'bg-[#151515]' : 'bg-white border border-black/8'
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: i * 0.06 }}
+                whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                className={`${reason.span} ${
+                  reason.tone === 'dark-wide' ? 'md:col-span-2' : ''
+                } rounded-3xl p-7 sm:p-8 relative overflow-hidden ${
+                  isDark
+                    ? 'bg-[#151515] text-white'
+                    : isBlue
+                    ? 'bg-[#356DFF] text-white'
+                    : 'bg-white border border-black/8 text-[#151515] shadow-sm'
                 }`}
               >
-                {reason.dark && (
-                  <div className="absolute top-0 right-0 w-40 h-40 bg-[#356DFF]/12 rounded-full blur-[50px]" />
+                {isDark && (
+                  <div className="absolute -top-12 -right-12 w-52 h-52 bg-[#356DFF]/18 rounded-full blur-[60px] pointer-events-none" />
                 )}
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 relative z-10 ${
-                  reason.dark ? 'bg-[#356DFF]/20' : 'bg-[#356DFF]/10'
-                }`}>
-                  <Icon size={22} className="text-[#356DFF]" />
+                {isBlue && (
+                  <div className="absolute -bottom-12 -right-10 w-44 h-44 bg-white/15 rounded-full blur-[45px] pointer-events-none" />
+                )}
+
+                <div
+                  className={`relative z-10 flex ${
+                    reason.tone === 'dark-wide'
+                      ? 'flex-col sm:flex-row sm:items-center gap-6'
+                      : 'flex-col'
+                  }`}
+                >
+                  <div
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
+                      reason.tone === 'dark-wide' ? '' : 'mb-5'
+                    } ${
+                      isBlue
+                        ? 'bg-white/20 text-white'
+                        : isDark
+                        ? 'bg-[#356DFF]/20 text-[#7DA2FF]'
+                        : 'bg-[#356DFF]/10 text-[#356DFF]'
+                    }`}
+                  >
+                    <Icon size={22} />
+                  </div>
+
+                  <div className={reason.tone === 'dark-wide' ? 'flex-1' : ''}>
+                    <h3
+                      className={`font-extrabold text-xl mb-2 ${
+                        isDark || isBlue ? 'text-white' : 'text-[#151515]'
+                      }`}
+                    >
+                      {reason.title}
+                    </h3>
+                    <p
+                      className={`text-sm sm:text-[15px] leading-relaxed ${
+                        isBlue
+                          ? 'text-white/90'
+                          : isDark
+                          ? 'text-[#CBD5E1]'
+                          : 'text-[#475569]'
+                      }`}
+                    >
+                      {reason.description}
+                    </p>
+                  </div>
                 </div>
-                <h3 className={`font-bold text-xl mb-3 relative z-10 ${reason.dark ? 'text-white' : 'text-[#151515]'}`}>
-                  {reason.title}
-                </h3>
-                <p className="text-[#A8B4C8] text-sm leading-relaxed relative z-10">
-                  {reason.description}
-                </p>
               </motion.div>
             )
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

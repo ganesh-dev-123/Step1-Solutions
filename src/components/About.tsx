@@ -1,170 +1,154 @@
 import { motion } from 'framer-motion'
-import { Target, Eye, Compass, CheckCircle2 } from 'lucide-react'
+import { Target, Eye, Compass, ArrowUpRight } from 'lucide-react'
 
-const pillars = [
-  {
-    icon: Target,
-    title: 'Our Mission',
-    text: 'To equip students and aspiring developers with practical technology skills, real-world project experience and the confidence to solve meaningful problems.',
-  },
-  {
-    icon: Eye,
-    title: 'Our Vision',
-    text: 'A generation of innovators who don\'t just consume technology — they create it. We envision every learner graduating with a portfolio of real products they built.',
-  },
-  {
-    icon: Compass,
-    title: 'Our Purpose',
-    text: 'Bridge the gap between classroom theory and industry reality. Every program, every project and every interaction is designed to get you one step closer to working as a true professional.',
-  },
+const highlights = [
+  { label: 'Founded', value: '2024' },
+  { label: 'Focus', value: 'EdTech' },
+  { label: 'Stack', value: 'Modern' },
+  { label: 'Approach', value: 'Practical' },
 ]
-
-const reasons = [
-  'Hands-on project-based learning from day one',
-  'Mentorship from active industry practitioners',
-  'Modern tech stack — Java, React, AI and more',
-  'Small cohort sizes for personalised attention',
-  'Community of like-minded builders and learners',
-  'Portfolio-ready projects you actually own',
-]
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-}
-const item = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
-}
 
 export default function About() {
   return (
-    <section id="about" className="py-28 bg-[#F5F7FA] overflow-hidden">
+    <section id="about" className="py-24 bg-[#F5F7FA] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Header */}
+        {/* Compact centered-to-left intro header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7 }}
-          className="mb-20"
+          transition={{ duration: 0.65 }}
+          className="max-w-2xl mb-14"
         >
-          <span className="inline-block text-[#356DFF] font-semibold text-sm uppercase tracking-widest mb-4">About Us</span>
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <h2 className="text-5xl sm:text-6xl font-black text-[#151515] leading-tight max-w-xl">
-              Built for the Next
-              <br />
-              <span className="text-[#356DFF]">Generation</span> of Builders.
-            </h2>
-            <p className="text-[#A8B4C8] text-lg max-w-md leading-relaxed">
-              Step1 Solutions is a technology-focused learning and development organisation helping
-              students transform curiosity into capability.
-            </p>
-          </div>
+          <span className="inline-block text-[#356DFF] font-bold text-xs uppercase tracking-[0.2em] mb-3">
+            About Us
+          </span>
+          <h2 className="text-4xl sm:text-5xl font-black text-[#151515] leading-[1.08] tracking-tight mb-4">
+            Built for the Next <span className="text-[#356DFF]">Generation</span> of Builders.
+          </h2>
+          <p className="text-[#475569] text-base sm:text-lg leading-relaxed">
+            Step1 Solutions is a technology-focused learning and development organisation helping
+            students transform curiosity into real-world engineering capability.
+          </p>
         </motion.div>
 
-        {/* Mission / Vision / Purpose cards */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20"
-        >
-          {pillars.map((pillar, i) => {
-            const Icon = pillar.icon
-            return (
-              <motion.div
-                key={pillar.title}
-                variants={item}
-                className={`relative rounded-3xl p-8 overflow-hidden ${
-                  i === 1 ? 'bg-[#151515] text-white' : 'bg-white border border-black/8'
-                }`}
-              >
-                {i === 1 && (
-                  <div className="absolute top-0 right-0 w-40 h-40 bg-[#356DFF]/15 rounded-full blur-[40px]" />
-                )}
-                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 ${
-                  i === 1 ? 'bg-[#356DFF]/20' : 'bg-[#356DFF]/10'
-                }`}>
-                  <Icon size={22} className="text-[#356DFF]" />
-                </div>
-                <h3 className={`font-bold text-xl mb-3 ${i === 1 ? 'text-white' : 'text-[#151515]'}`}>
-                  {pillar.title}
-                </h3>
-                <p className={`text-sm leading-relaxed ${i === 1 ? 'text-[#A8B4C8]' : 'text-[#A8B4C8]'}`}>
-                  {pillar.text}
-                </p>
-              </motion.div>
-            )
-          })}
-        </motion.div>
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-        {/* Why Choose Us */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          {/* Left Hero Bento Card: Brand Identity */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 bg-[#151515] rounded-3xl p-8 sm:p-10 relative overflow-hidden flex flex-col justify-between min-h-[380px]"
           >
-            <span className="text-[#356DFF] font-semibold text-sm uppercase tracking-widest mb-4 block">Why Choose Us</span>
-            <h3 className="text-4xl font-black text-[#151515] leading-tight mb-6">
-              We Don't Teach Theory.
-              <br />
-              We <span className="text-[#356DFF]">Build Together.</span>
-            </h3>
-            <p className="text-[#A8B4C8] leading-relaxed mb-8">
-              Our approach is simple: give every learner real problems to solve, real tools to use
-              and a real team to learn with. No fluff, no outdated slides — just skills that hold
-              up in the real world.
-            </p>
-            <ul className="space-y-3">
-              {reasons.map((reason) => (
-                <li key={reason} className="flex items-start gap-3">
-                  <CheckCircle2 size={18} className="text-[#356DFF] mt-0.5 shrink-0" />
-                  <span className="text-[#151515] text-sm font-medium">{reason}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+            <div className="absolute -top-12 -right-12 w-64 h-64 bg-[#356DFF]/20 rounded-full blur-[70px] pointer-events-none" />
+            <div className="absolute -bottom-10 -left-10 w-44 h-44 bg-cyan-400/10 rounded-full blur-[50px] pointer-events-none" />
 
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="relative"
-          >
-            {/* Decorative stat cards */}
-            <div className="relative bg-[#151515] rounded-3xl p-8 overflow-hidden">
-              <div className="absolute top-0 right-0 w-60 h-60 bg-[#356DFF]/10 rounded-full blur-[60px]" />
-              <div className="absolute bottom-0 left-0 w-40 h-40 bg-[#356DFF]/8 rounded-full blur-[40px]" />
-
-              <div className="relative z-10">
-                <div className="text-7xl font-black text-[#356DFF] mb-2 leading-none">S1</div>
-                <div className="text-white font-bold text-xl mb-4">Step1 Solutions</div>
-                <div className="text-[#A8B4C8] text-sm leading-relaxed mb-8">
-                  Where every learner takes their first real step into the technology industry —
-                  equipped with skills, projects and purpose.
-                </div>
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { label: 'Founded', value: '2024' },
-                    { label: 'Focus', value: 'EdTech' },
-                    { label: 'Stack', value: 'Modern' },
-                    { label: 'Approach', value: 'Practical' },
-                  ].map(card => (
-                    <div key={card.label} className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                      <div className="text-[#356DFF] text-xs font-semibold uppercase tracking-wide mb-1">{card.label}</div>
-                      <div className="text-white font-bold text-lg">{card.value}</div>
-                    </div>
-                  ))}
-                </div>
+            <div className="relative z-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/8 border border-white/12 text-xs font-semibold text-[#A8B4C8] mb-6">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#356DFF]" />
+                Who We Are
               </div>
+              <div className="text-6xl sm:text-7xl font-black text-[#356DFF] leading-none tracking-tight mb-2">
+                S1
+              </div>
+              <h3 className="text-white font-extrabold text-2xl mb-3">Step1 Solutions</h3>
+              <p className="text-[#CBD5E1] text-sm sm:text-base leading-relaxed max-w-sm">
+                Where every learner takes their first real step into the technology industry —
+                equipped with skills, portfolio projects, and purpose.
+              </p>
+            </div>
+
+            <div className="relative z-10 grid grid-cols-2 gap-3 mt-8">
+              {highlights.map(item => (
+                <div
+                  key={item.label}
+                  className="bg-white/[0.06] border border-white/10 rounded-2xl p-4"
+                >
+                  <div className="text-[#7DA2FF] text-[11px] font-bold uppercase tracking-wider mb-1">
+                    {item.label}
+                  </div>
+                  <div className="text-white font-extrabold text-lg">{item.value}</div>
+                </div>
+              ))}
             </div>
           </motion.div>
+
+          {/* Right Bento Stack: Mission + Vision / Purpose */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
+
+            {/* Mission wide card */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.6, delay: 0.08 }}
+              className="bg-white rounded-3xl border border-black/8 p-8 sm:p-9 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div className="flex items-start justify-between gap-4 mb-5">
+                <div className="w-12 h-12 rounded-2xl bg-[#356DFF]/10 flex items-center justify-center shrink-0">
+                  <Target size={22} className="text-[#356DFF]" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">01</span>
+              </div>
+              <h3 className="text-2xl font-black text-[#151515] mb-3">Our Mission</h3>
+              <p className="text-[#475569] text-sm sm:text-base leading-relaxed">
+                To equip students and aspiring developers with practical technology skills,
+                real-world project experience, and the confidence to solve meaningful problems.
+              </p>
+            </motion.div>
+
+            {/* Bottom 2-column row: Vision & Purpose */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 flex-1">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: 0.14 }}
+                className="bg-[#356DFF] text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden"
+              >
+                <div className="absolute -bottom-8 -right-8 w-36 h-36 bg-white/15 rounded-full blur-2xl pointer-events-none" />
+                <div className="flex items-start justify-between mb-6 relative z-10">
+                  <div className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center">
+                    <Eye size={20} className="text-white" />
+                  </div>
+                  <ArrowUpRight size={18} className="text-white/70" />
+                </div>
+                <div className="relative z-10">
+                  <h3 className="text-xl font-black mb-2.5">Our Vision</h3>
+                  <p className="text-white/90 text-sm leading-relaxed">
+                    A generation of innovators who don't just consume technology — they create it
+                    and graduate with real products they built.
+                  </p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="bg-white rounded-3xl border border-black/8 p-7 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div className="flex items-start justify-between mb-6">
+                  <div className="w-11 h-11 rounded-2xl bg-[#356DFF]/10 flex items-center justify-center">
+                    <Compass size={20} className="text-[#356DFF]" />
+                  </div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#64748B]">03</span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-black text-[#151515] mb-2.5">Our Purpose</h3>
+                  <p className="text-[#475569] text-sm leading-relaxed">
+                    Bridge the gap between classroom theory and industry reality so every learner
+                    moves closer to working as a true professional.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

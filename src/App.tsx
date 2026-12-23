@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Stats from './components/Stats'
 import About from './components/About'
+import Founder from './components/Founder'
 import Services from './components/Services'
 import Programs from './components/Programs'
 import Projects from './components/Projects'
@@ -19,6 +20,7 @@ export default function App() {
         <Hero />
         <Stats />
         <About />
+        <Founder />
         <Services />
         <Programs />
         <Projects />
