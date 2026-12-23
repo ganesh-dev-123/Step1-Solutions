@@ -54,7 +54,7 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="why" className="py-24 bg-[#F5F7FA] overflow-hidden">
+    <section id="why" className="py-24 bg-[#F5F7FA]/68 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Left-aligned tight header */}

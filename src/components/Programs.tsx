@@ -82,7 +82,7 @@ export default function Programs() {
     : programs.filter(p => p.track === selectedTrack)
 
   return (
-    <section id="programs" className="py-24 bg-[#F5F7FA] overflow-hidden">
+    <section id="programs" className="py-24 bg-[#F5F7FA]/68 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Centered header with track switcher */}

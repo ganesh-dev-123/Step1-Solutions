@@ -48,7 +48,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 bg-white overflow-hidden">
+    <section id="contact" className="py-24 bg-white/65 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
@@ -85,9 +85,11 @@ export default function Contact() {
               <div className="absolute -bottom-10 -left-10 w-44 h-44 bg-cyan-400/10 rounded-full blur-[50px] pointer-events-none" />
 
               <div className="relative z-10">
-                <div className="w-12 h-12 rounded-2xl bg-[#356DFF] flex items-center justify-center font-black text-white text-lg mb-5">
-                  S1
-                </div>
+                <img
+                  src={`${import.meta.env.BASE_URL}s1-logo.png`}
+                  alt="Step1 Solutions"
+                  className="h-12 w-auto object-contain mb-5 drop-shadow-[0_4px_14px_rgba(53,109,255,0.3)]"
+                />
                 <h3 className="text-white font-extrabold text-2xl mb-3">Step1 Solutions</h3>
                 <p className="text-[#CBD5E1] text-sm sm:text-base leading-relaxed mb-10 max-w-sm">
                   Every great journey starts with Step 1. Reach out and let's figure out your next milestone together.

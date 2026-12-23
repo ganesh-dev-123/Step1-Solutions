@@ -33,7 +33,7 @@ export default function FAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0)
 
   return (
-    <section id="faq" className="py-24 bg-[#F5F7FA] overflow-hidden">
+    <section id="faq" className="py-24 bg-[#F5F7FA]/68 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

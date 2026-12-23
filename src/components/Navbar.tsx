@@ -72,9 +72,11 @@ export default function Navbar() {
             onClick={() => handleNavClick('#home')}
             className="flex items-center gap-3 group shrink-0"
           >
-            <div className="w-9 h-9 bg-[#356DFF] rounded-xl flex items-center justify-center font-black text-white text-sm tracking-tight shadow-sm shadow-[#356DFF]/30">
-              S1
-            </div>
+            <img
+              src={`${import.meta.env.BASE_URL}s1-logo.png`}
+              alt="Step1 Solutions"
+              className="h-9 w-auto object-contain"
+            />
             <div className="hidden sm:block">
               <span className="text-[#151515] font-extrabold text-sm tracking-widest uppercase">
                 STEP1 <span className="text-[#356DFF]">SOLUTIONS</span>

@@ -10,7 +10,7 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-[#F5F7FA] overflow-hidden">
+    <section id="about" className="py-24 bg-[#F5F7FA]/68 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Compact centered-to-left intro header */}
@@ -52,9 +52,11 @@ export default function About() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#356DFF]" />
                 Who We Are
               </div>
-              <div className="text-6xl sm:text-7xl font-black text-[#356DFF] leading-none tracking-tight mb-2">
-                S1
-              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}s1-logo.png`}
+                alt="Step1 Solutions"
+                className="h-16 sm:h-20 w-auto object-contain mb-3 drop-shadow-[0_6px_18px_rgba(53,109,255,0.28)]"
+              />
               <h3 className="text-white font-extrabold text-2xl mb-3">Step1 Solutions</h3>
               <p className="text-[#CBD5E1] text-sm sm:text-base leading-relaxed max-w-sm">
                 Where every learner takes their first real step into the technology industry —

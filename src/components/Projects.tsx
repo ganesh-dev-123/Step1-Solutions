@@ -206,7 +206,7 @@ export default function Projects() {
   }, [])
 
   return (
-    <section id="projects" className="py-24 bg-white overflow-hidden">
+    <section id="projects" className="py-24 bg-white/65 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header + Filter Bar */}

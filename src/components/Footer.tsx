@@ -68,9 +68,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-4">
             <div className="flex items-center gap-3 mb-5">
-              <div className="w-9 h-9 bg-[#356DFF] rounded-xl flex items-center justify-center font-black text-white text-sm">
-                S1
-              </div>
+              <img
+                src={`${import.meta.env.BASE_URL}s1-logo.png`}
+                alt="Step1 Solutions"
+                className="h-9 w-auto object-contain"
+              />
               <span className="font-extrabold text-sm tracking-widest uppercase">
                 STEP1 <span className="text-[#7DA2FF]">SOLUTIONS</span>
               </span>

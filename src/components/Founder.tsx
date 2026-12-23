@@ -62,8 +62,12 @@ export default function Founder() {
                     Founder – Step1 Solutions
                   </div>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-[#356DFF] flex items-center justify-center font-black text-white text-xs shrink-0 shadow-lg shadow-[#356DFF]/30">
-                  S1
+                <div className="bg-white/95 rounded-xl px-2 py-1.5 flex items-center justify-center shrink-0 shadow-lg shadow-black/20">
+                  <img
+                    src={`${import.meta.env.BASE_URL}s1-logo.png`}
+                    alt="Step1 Solutions"
+                    className="h-6 w-auto object-contain"
+                  />
                 </div>
               </div>
             </div>
